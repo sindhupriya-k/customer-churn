@@ -80,21 +80,27 @@ customer churn/
 
 ## EDA Visuals
 
-Churn distribution:
 
-![Customer Churn Count](reports/figures/churn_count.png)
+## Exploratory Data Analysis (EDA)
 
-Churn by contract type:
+The following visualizations explore customer churn patterns and relationships between customer characteristics and churn.
+
+### 1. Overall Churn Distribution
+
+![Churn Count](reports/figures/churn_count.png)
+
+### 2. Churn by Contract Type
 
 ![Churn by Contract](reports/figures/churn_by_contract.png)
 
-Churn by payment method:
+### 3. Churn by Payment Method
 
 ![Churn by Payment Method](reports/figures/churn_by_payment_method.png)
 
-Tenure distribution by churn:
+### 4. Tenure Distribution by Churn Status
 
 ![Tenure Distribution by Churn](reports/figures/tenure_distribution_by_churn.png)
+
 
 ## Model
 
