@@ -1,14 +1,14 @@
 # Customer Churn Prediction Using Machine Learning
 
-A machine learning project that predicts whether a telecom customer is likely to churn. The project includes data cleaning, exploratory data analysis, preprocessing pipelines, model training, evaluation, model saving, and a sample prediction script.
+An end-to-end machine learning project that predicts whether a telecom customer is likely to churn. The project covers data validation, exploratory data analysis, SQLite database creation, preprocessing pipelines, Logistic Regression training, model evaluation, feature analysis, and sample predictions.
 
-## Problem Statement
+## 1. Problem Statement
 
-Customer churn happens when a customer stops using a company's service. The goal of this project is to identify customers who are likely to churn so the business can take early retention actions such as offers, support calls, or plan changes.
+Customer churn occurs when a customer stops using a company's services. The objective is to identify customers who are more likely to leave so that businesses can prioritize customer retention efforts.
 
-## Dataset
+## 2. Dataset
 
-Dataset used: Telco Customer Churn dataset
+**Dataset:** Telco Customer Churn
 
 - Rows: 7,043
 - Columns: 21
@@ -16,197 +16,285 @@ Dataset used: Telco Customer Churn dataset
 - Churned customers: 1,869
 - Overall churn rate: 26.54%
 
-The dataset is not included in this repository. Place it here before running the project:
+The dataset is not included in this repository.
+
+Place the CSV file at:
 
 ```text
 data/raw/customer_churn.csv
 ```
 
-## Tools And Libraries
+## 3. Technologies Used
 
 - Python
-- pandas
-- NumPy
-- matplotlib
-- seaborn
-- scikit-learn
-- joblib
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Scikit-learn
+- SQLite
+- Joblib
 - Git and GitHub
 
-## Project Structure
+## 4. Project Structure
 
 ```text
-customer churn/
-|-- data/
-|   |-- raw/
-|-- models/
-|-- reports/
-|   |-- figures/
-|   |-- feature_importance.csv
-|   |-- model_evaluation.md
-|   |-- model_metrics.json
-|-- src/
-|   |-- check_data.py
-|   |-- config.py
-|   |-- eda.py
-|   |-- predict.py
-|   |-- train.py
-|-- README.md
-|-- requirements.txt
-|-- summary.md
+customer-churn/
+│
+├── data/
+│   └── raw/
+│
+├── database/
+│   └── churn.db
+│
+├── documents/
+│   ├── customer_churn_ml_project_document.docx
+│   └── customer_churn_ml_project_document.pdf
+│
+├── models/
+│   └── churn_model.joblib
+│
+├── reports/
+│   ├── figures/
+│   ├── feature_importance.csv
+│   ├── model_evaluation.md
+│   └── model_metrics.json
+│
+├── src/
+│   ├── check_data.py
+│   ├── config.py
+│   ├── create_database.py
+│   ├── eda.py
+│   ├── predict.py
+│   └── train.py
+│
+├── requirements.txt
+├── README.md
+└── summary.md
 ```
 
-## Machine Learning Workflow
+## 5. Machine Learning Workflow
 
-1. Loaded the customer churn dataset.
-2. Inspected columns, data types, target distribution, and missing values.
+1. Loaded and inspected the telecom customer churn dataset.
+2. Checked data types, missing values, and target distribution.
 3. Converted `TotalCharges` from text to numeric.
-4. Split the data into training and testing sets using stratified sampling.
-5. Separated numerical and categorical features.
-6. Built preprocessing pipelines for missing value handling, scaling, and one-hot encoding.
-7. Trained a Logistic Regression model with balanced class weights.
-8. Evaluated the model using accuracy, precision, recall, F1-score, ROC-AUC, and confusion matrix.
-9. Saved the trained model using joblib.
-10. Created a prediction script to score a new customer.
+4. Created a SQLite database to store the dataset.
+5. Performed exploratory data analysis.
+6. Split the data into training and testing sets using stratified sampling.
+7. Separated numerical and categorical features.
+8. Built preprocessing pipelines for missing value imputation, scaling, and one-hot encoding.
+9. Trained a Logistic Regression model using balanced class weights.
+10. Evaluated the model using classification metrics.
+11. Saved the trained pipeline using Joblib.
+12. Created a prediction script to evaluate a sample customer.
 
-## EDA Insights
+## 6. Exploratory Data Analysis
 
-- The dataset has an imbalanced target variable, with churn around 26.54%.
-- Month-to-month contract customers show higher churn risk.
+The analysis identified several patterns:
+
+- The dataset has a churn rate of approximately 26.54%.
+- Month-to-month contract customers show higher churn.
 - Electronic check customers have higher churn compared with other payment methods.
 - Customers with shorter tenure are more likely to churn.
-- Customers with higher monthly charges are more likely to churn.
-- Customers without tech support show higher churn risk.
+- Higher monthly charges are associated with higher churn.
+- Customers without tech support show higher churn.
 
-## EDA Visuals
+### EDA Visualizations
 
-Churn distribution:
+**Customer Churn Distribution**
 
 ![Customer Churn Count](reports/figures/churn_count.png)
 
-Churn by contract type:
+**Churn by Contract Type**
 
 ![Churn by Contract](reports/figures/churn_by_contract.png)
 
-Churn by payment method:
+**Churn by Payment Method**
 
 ![Churn by Payment Method](reports/figures/churn_by_payment_method.png)
 
-Tenure distribution by churn:
+**Tenure Distribution by Churn**
 
 ![Tenure Distribution by Churn](reports/figures/tenure_distribution_by_churn.png)
 
-## Model
+## 7. Model Development
 
-The project uses Logistic Regression as the baseline model.
+### Algorithm: Logistic Regression
 
-Why Logistic Regression was chosen:
+Logistic Regression was selected as the baseline classification algorithm because:
 
-- Suitable for binary classification
-- Easy to explain in interviews
-- Works well as a strong baseline model
-- Model coefficients can help understand important churn drivers
+- It is suitable for binary classification.
+- It provides an interpretable baseline.
+- Its coefficients help examine relationships between features and predicted churn.
 
-The model pipeline includes:
+### Preprocessing Pipeline
 
-- Median imputation for numerical features
-- Standard scaling for numerical features
-- Most-frequent imputation for categorical features
-- One-hot encoding for categorical features
-- Logistic Regression classifier
+The Scikit-learn pipeline includes:
 
-## Model Results
+| Feature type | Preprocessing            |
+| ------------ | ------------------------ |
+| Numerical    | Median imputation        |
+| Numerical    | Standard scaling         |
+| Categorical  | Most-frequent imputation |
+| Categorical  | One-hot encoding         |
 
-Logistic Regression results:
+The classifier uses `class_weight="balanced"` to account for the imbalance between churned and non-churned customers.
 
-- Accuracy: 73.8%
-- ROC-AUC: 84.1%
-- Churn recall: 78%
+The preprocessing and classification steps are combined into a single pipeline to ensure consistent transformations during training and prediction.
 
-The model is useful for retention campaigns because recall is important in churn prediction. A higher churn recall means the model can identify many customers who are actually likely to churn.
+## 8. Model Evaluation
 
-After running `src/train.py`, the project also creates:
+The Logistic Regression model achieved the following results on the test dataset:
+
+| Metric    | Result |
+| --------- | -----: |
+| Accuracy  | 73.81% |
+| Precision | 50.43% |
+| Recall    | 78.34% |
+| F1-score  | 61.36% |
+| ROC-AUC   | 84.13% |
+
+### Interpretation
+
+- **Accuracy:** The proportion of total predictions that were correct.
+- **Precision:** How many customers predicted as churners actually churned.
+- **Recall:** How many actual churners the model successfully identified.
+- **F1-score:** The balance between precision and recall.
+- **ROC-AUC:** How well the model distinguishes between churn and non-churn customers across classification thresholds.
+
+Recall is particularly important in churn prediction because missing customers who are likely to leave can result in lost retention opportunities.
+
+The model achieved 78.34% churn recall and an ROC-AUC of 84.13%.
+
+Evaluation outputs are saved in:
 
 ```text
-reports/model_metrics.json
-reports/model_evaluation.md
-reports/feature_importance.csv
-models/churn_model.joblib
+reports/
+├── model_metrics.json
+├── model_evaluation.md
+└── feature_importance.csv
 ```
 
-## Business Interpretation
+## 9. Feature Analysis
 
-The model helps the business prioritize customers for retention campaigns. Instead of contacting every customer, the company can focus on customers with higher predicted churn probability.
+The project extracts Logistic Regression coefficients to examine how individual features influence the model's predictions.
 
-Possible retention actions:
+Examples of observed relationships:
 
-1. Offer discounts or loyalty benefits to high-risk month-to-month customers.
-2. Provide better onboarding and support for new customers with low tenure.
-3. Create personalized retention offers for customers with high monthly charges.
-4. Bundle tech support for customers who do not currently use support services.
+- Longer customer tenure has a negative coefficient.
+- Month-to-month contracts have a positive coefficient.
+- Two-year contracts have a negative coefficient.
+- Fiber optic internet service has a positive coefficient.
 
-## How To Run
+These coefficients describe the model's learned relationships, not proven causes of customer churn.
 
-Create a virtual environment:
+The complete coefficient analysis is available in `reports/feature_importance.csv`.
+
+## 10. Sample Customer Prediction
+
+The prediction script loads the saved model and generates:
+
+- Predicted churn class.
+- Estimated churn probability.
+- A human-readable prediction result.
+
+Example output:
+
+```text
+Prediction: 1
+Churn probability: 80.21%
+Result: Customer is likely to churn
+```
+
+The probability is a model estimate, not a guarantee that the customer will leave.
+
+## 11. Business Interpretation
+
+The model can help businesses prioritize customers for retention campaigns instead of treating every customer as equally likely to churn.
+
+Potential business actions include:
+
+1. Reviewing retention strategies for month-to-month customers.
+2. Improving onboarding and support for newer customers.
+3. Evaluating personalized offers for customers with higher charges.
+4. Considering additional support services for customers without tech support.
+
+These are possible business recommendations based on the analysis, not automated actions implemented by the project.
+
+## 12. How to Run the Project
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/sindhupriya-k/customer-churn.git
+cd customer-churn
+```
+
+### Step 2: Create a virtual environment
 
 ```powershell
 py -3.13 -m venv .venv
 ```
 
-Activate the environment:
+### Step 3: Activate the environment
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+### Step 4: Install dependencies
 
-```powershell
+```bash
 pip install -r requirements.txt
 ```
 
-Add the dataset:
+### Step 5: Add the dataset
+
+Place `customer_churn.csv` inside:
 
 ```text
 data/raw/customer_churn.csv
 ```
 
-Check the dataset:
+### Step 6: Validate the dataset
 
-```powershell
+```bash
 python src/check_data.py
 ```
 
-Run EDA:
+### Step 7: Create the SQLite database
 
-```powershell
+```bash
+python src/create_database.py
+```
+
+### Step 8: Run exploratory data analysis
+
+```bash
 python src/eda.py
 ```
 
-Train and evaluate the model:
+### Step 9: Train and evaluate the model
 
-```powershell
+```bash
 python src/train.py
 ```
 
-Run sample prediction:
+### Step 10: Run sample prediction
 
-```powershell
+```bash
 python src/predict.py
 ```
 
-## Resume Bullets
+## 13. Resume Highlights
 
-- Built a customer churn prediction model using Python, pandas, scikit-learn, and Logistic Regression to identify telecom customers likely to leave.
-- Created an end-to-end ML pipeline with data cleaning, preprocessing, one-hot encoding, feature scaling, model training, evaluation, and model persistence using joblib.
-- Evaluated the churn model using accuracy, precision, recall, F1-score, ROC-AUC, and confusion matrix, achieving 84.1% ROC-AUC and 78% recall for churned customers.
-- Generated EDA visuals and business insights showing that contract type, payment method, tenure, monthly charges, and tech support are important churn indicators.
+- Developed a telecom customer churn prediction model using Python, Pandas, and Scikit-learn.
+- Built an end-to-end machine learning pipeline incorporating data preprocessing, missing value imputation, feature scaling, one-hot encoding, and Logistic Regression.
+- Achieved 84.13% ROC-AUC and 78.34% recall for churned customers on the test dataset.
+- Performed exploratory data analysis and extracted model coefficients to identify customer characteristics associated with churn.
+- Used SQLite for dataset storage and Joblib for model persistence.
 
-## Future Improvements
+## 14. Future Improvements
 
-- Try Random Forest and Gradient Boosting models.
-- Tune hyperparameters using cross-validation.
-- Adjust the classification threshold to improve churn recall.
-- Add SHAP or feature importance explanations.
-- Build a simple Streamlit app for interactive churn prediction.
-
+- Experiment with Random Forest and Gradient Boosting classifiers.
+- Perform hyperparameter tuning using cross-validation.
+- Adjust classification thresholds to explore precision-recall trade-offs.
+- Evaluate additional model interpretation techniques.

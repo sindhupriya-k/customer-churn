@@ -1,13 +1,16 @@
+# Python environment and cache
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
+# Raw dataset
 data/raw/*.csv
+
+# Generated model and database
 models/*.joblib
 database/
-sql/
+
+# Generated dashboard files (legacy)
 reports/dashboard/
 reports/figures/sql_contract_churn_output.png
-src/create_database.py
-src/export_dashboard_data.py
