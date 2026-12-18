@@ -101,7 +101,7 @@ The analysis identified several patterns:
 
 **Customer Churn Distribution**
 
-![Customer Churn Count](reports/figures/churn_count.png)
+![Churn Count](reports/figures/churn_count.png)
 
 **Churn by Contract Type**
 

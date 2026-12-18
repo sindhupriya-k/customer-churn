@@ -14,3 +14,4 @@ database/
 # Generated dashboard files (legacy)
 reports/dashboard/
 reports/figures/sql_contract_churn_output.png
+documents/
